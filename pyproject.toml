@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lean-infoview-data"
+version = "0.1.0"
+description = "Build datasets of Lean code prefixes and Infoview states."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+tokenizer = [
+    "brotli>=1.2,<2",
+    "transformers>=4.51,<6",
+]
+baseline = [
+    "torch>=2.2",
+    "transformers>=4.51,<6",
+]
+probe = [
+    "numpy>=1.26",
+    "scikit-learn>=1.5,<2",
+    "torch>=2.2",
+    "transformers>=4.51,<6",
+]
+sft = [
+    "accelerate>=1.10",
+    "torch>=2.2",
+    "transformers>=4.51,<6",
+]
+reprover = [
+    "sentencepiece>=0.2",
+    "torch>=2.2",
+    "transformers>=4.40,<6",
+]
+
+[project.scripts]
+infoview-data = "infoview_data.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,50 @@
+name = "infoview-fixtures"
+version = "0.1.0"
+defaultTargets = ["InfoviewFixtures"]
+
+[leanOptions]
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[require]]
+name = "LeanExtract"
+git = "https://github.com/leanprover/leagent.git"
+rev = "87dc16bef0cda8ad1c973a5146510a3e6f1bfda9"
+subDir = "lean-extract"
+
+[[lean_lib]]
+name = "InfoviewFixtures"
+
+# Build the extractor's main module without its Linux-only executable linker
+# flags. This works on macOS and Linux while reusing the pinned Corpus library.
+[[lean_exe]]
+name = "infoview_extract"
+root = "ExtractorMain"
+supportInterpreter = true
+
+[[lean_exe]]
+name = "server_position_test"
+root = "ServerTestMain"
+
+[[lean_exe]]
+name = "tokenize_proof"
+root = "TokenizeMain"
+supportInterpreter = true
+
+[[lean_exe]]
+name = "incremental_prefix_extract"
+root = "IncrementalPrefixMain"
+
+[[lean_exe]]
+name = "extract_context_commands"
+root = "ContextCommandsMain"
+supportInterpreter = true
+
+[[lean_exe]]
+name = "inventory_mathlib"
+root = "InventoryMain"
+supportInterpreter = true

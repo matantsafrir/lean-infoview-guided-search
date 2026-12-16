@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "name": "proof_forms_fixture",
+  "files": [
+    {
+      "module": "InfoviewFixtures.ProofForms",
+      "file": "lean/InfoviewFixtures/ProofForms.lean",
+      "area": "fixture"
+    }
+  ]
+}

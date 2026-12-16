@@ -1,0 +1,52 @@
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Packaging output
+build/
+dist/
+*.egg-info/
+
+# Generated datasets and training artifacts
+data/raw/
+data/intermediate/*
+!data/intermediate/manifest_inventory/
+data/intermediate/manifest_inventory/*
+!data/intermediate/manifest_inventory/inventory.json
+data/processed/
+data/shards/
+data/archives/
+artifacts/
+checkpoints/
+*.safetensors
+*.npz
+*.npy
+
+# Lean build output and downloaded dependencies
+lean/.lake/
+
+# Editor and operating-system files
+.DS_Store
+.idea/
+.vscode/
+logs/
+hpc/generated_manifests/
+writeup/build/
+writeup/*.aux
+writeup/*.bbl
+writeup/*.blg
+writeup/*.fdb_latexmk
+writeup/*.fls
+writeup/*.log
+writeup/*.out
+
+# Separate miniCTX/RLVR project
+hpc/*minictx*
+hpc/submit_minictx_*.sh
+reports/minictx_*.md
+src/infoview_data/minictx_*.py
+tests/test_minictx_*.py

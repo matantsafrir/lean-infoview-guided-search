@@ -1,0 +1,58 @@
+{
+  "artifacts": {
+    "predictions_sha256": "7e9c65a39461cd3b5d0d54b7c34864656d18fd49eca99842c5e1075ebd07f304",
+    "sample_sha256": "35b3861121dd71f8fa239e3045951d08d55fff1eb019d389d99758164c1878c8"
+  },
+  "character_similarity_computed": false,
+  "generation": {
+    "batch_size": 4,
+    "max_new_tokens": 2048,
+    "method": "greedy"
+  },
+  "generation_limit_hits": 17450,
+  "metrics": {
+    "count": 18512,
+    "diagnostic_blocks_exact": 0.0,
+    "diagnostic_state_correct": 0.0,
+    "exact_match": 0.0,
+    "goal_blocks_exact": 0.460998,
+    "goal_state_correct": 0.0,
+    "mean_character_similarity": null,
+    "valid_infoview_format": 0.0
+  },
+  "metrics_by_source_kind": {
+    "positive": {
+      "count": 14477,
+      "diagnostic_blocks_exact": 0.0,
+      "diagnostic_state_correct": 0.0,
+      "exact_match": 0.0,
+      "goal_blocks_exact": 0.492091,
+      "goal_state_correct": 0.0,
+      "mean_character_similarity": null,
+      "valid_infoview_format": 0.0
+    },
+    "reprover": {
+      "count": 4035,
+      "diagnostic_blocks_exact": 0.0,
+      "diagnostic_state_correct": 0.0,
+      "exact_match": 0.0,
+      "goal_blocks_exact": 0.349442,
+      "goal_state_correct": 0.0,
+      "mean_character_similarity": null,
+      "valid_infoview_format": 0.0
+    }
+  },
+  "model": {
+    "device": "NVIDIA L40S",
+    "dtype": "bfloat16",
+    "requested_model": "Qwen/Qwen2.5-Coder-3B",
+    "resolved_revision": null,
+    "torch_version": "2.15.0+cu132"
+  },
+  "purpose": "final_heldout_test_evaluation",
+  "schema_version": "1.0.0",
+  "scoring_workers": 1,
+  "split": "test",
+  "state": "complete",
+  "title": "Qwen2.5-Coder-3B held-out test evaluation"
+}

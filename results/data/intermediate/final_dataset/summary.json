@@ -1,0 +1,100 @@
+{
+  "artifacts": {
+    "test": {
+      "index_file": "data/intermediate/final_dataset/test.index.jsonl",
+      "index_sha256": "1336bf1be12c067c71d8fe6273eac9d26842488a438e6a7592c673b281243821",
+      "model_file": "data/processed/final/test.jsonl",
+      "model_sha256": "f533e9db619f40958925cbead42506104dee27e2342556e3bc08a821e4f0af56"
+    },
+    "train": {
+      "index_file": "data/intermediate/final_dataset/train.index.jsonl",
+      "index_sha256": "ab118b56eb21f614f22c70c758d7216b1d9d2f5185fc7d55f1833170675488c0",
+      "model_file": "data/processed/final/train.jsonl",
+      "model_sha256": "02ec6baa07c97aaad388cf9601fabdbddbb844aba8dd7b432bbe189eac8a0f71"
+    },
+    "validation": {
+      "index_file": "data/intermediate/final_dataset/validation.index.jsonl",
+      "index_sha256": "136993fb715f3f7d1e2772e3d0f60e84dfd6ce4dbddd3c2179eae41d0bc2da12",
+      "model_file": "data/processed/final/validation.jsonl",
+      "model_sha256": "c9984b43efa789864d52fc4c742f263f7549420c5a71b0f965b1b567e1502d71"
+    }
+  },
+  "counts": {
+    "positive": 151427,
+    "records": 192174,
+    "reprover": 40747
+  },
+  "exclusions": {
+    "count": 2222,
+    "file": "data/intermediate/final_dataset/exclusions.jsonl",
+    "positive_target_character_limit": 10000,
+    "reasons": {
+      "positive_target_too_long": 29,
+      "reprover_input_already_positive": 2193
+    }
+  },
+  "identity": {
+    "conflicting_inputs": 0,
+    "cross_split_inputs": 0,
+    "cross_split_parent_overlap": 0,
+    "exact_duplicate_pairs_beyond_first": 0,
+    "repeated_input_records_beyond_first": 0,
+    "unique_inputs": 192174
+  },
+  "lengths_characters": {
+    "input": {
+      "count": 192174,
+      "mean": 583.919,
+      "p0": 120,
+      "p100": 2728,
+      "p50": 524,
+      "p90": 898,
+      "p95": 1062,
+      "p99": 1473
+    },
+    "target": {
+      "count": 192174,
+      "mean": 468.488,
+      "p0": 98,
+      "p100": 9984,
+      "p50": 383,
+      "p90": 842,
+      "p95": 1047,
+      "p99": 1610
+    }
+  },
+  "model_facing_fields": [
+    "input",
+    "target"
+  ],
+  "quality_gate": {
+    "blocking_issues": [],
+    "state": "passed"
+  },
+  "schema_version": "1.0.0",
+  "source": {
+    "positive_raw": 151456,
+    "reprover_raw": 42940
+  },
+  "splits": {
+    "test": {
+      "parents": 951,
+      "positive": 14477,
+      "records": 18512,
+      "reprover": 4035
+    },
+    "train": {
+      "parents": 7609,
+      "positive": 123232,
+      "records": 156113,
+      "reprover": 32881
+    },
+    "validation": {
+      "parents": 951,
+      "positive": 13718,
+      "records": 17549,
+      "reprover": 3831
+    }
+  },
+  "state": "complete"
+}

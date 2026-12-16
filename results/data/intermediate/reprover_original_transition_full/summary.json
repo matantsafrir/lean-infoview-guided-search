@@ -1,0 +1,53 @@
+{
+  "candidate_sources": {
+    "original-transition-full": {
+      "changed_open": 7190,
+      "closed": 1338,
+      "error": 11977,
+      "unchanged": 110
+    }
+  },
+  "counts": {
+    "checkpoints": 4123,
+    "labels": {
+      "changed_open": 7190,
+      "closed": 1338,
+      "error": 11977,
+      "unchanged": 110
+    },
+    "original_proof_locations": 4123,
+    "proposals": 20615,
+    "saved_before_mismatches": 0,
+    "system_errors": 0
+  },
+  "schema_version": "1.0.0",
+  "source": {
+    "checkpoints": "data/intermediate/reprover_original_transition_full/checkpoints.jsonl",
+    "checkpoints_sha256": "52271914613605b5d2d0eca9e0209fbf5ac94c2d658e9a60eaef9876e32ff622",
+    "proposals": "data/intermediate/reprover_original_transition_full/proposals.jsonl",
+    "proposals_sha256": "1ca2dd852a7618026a56a78d88a24a578ee451ffa8344959980ec20c66aabf16",
+    "results": "data/intermediate/reprover_original_transition_full/results.jsonl",
+    "results_sha256": "47977f29f2cf0c9fe030c6418713282b4317be5f8e8396a852bdbdc4c7148e07"
+  },
+  "splits": {
+    "test": {
+      "changed_open": 662,
+      "closed": 145,
+      "error": 1127,
+      "unchanged": 6
+    },
+    "train": {
+      "changed_open": 5870,
+      "closed": 1076,
+      "error": 9655,
+      "unchanged": 89
+    },
+    "validation": {
+      "changed_open": 658,
+      "closed": 117,
+      "error": 1195,
+      "unchanged": 15
+    }
+  },
+  "state": "complete"
+}

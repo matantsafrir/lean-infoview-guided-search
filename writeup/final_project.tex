@@ -1,0 +1,717 @@
+% Build from this directory with:
+%   latexmk -pdf -outdir=build final_project.tex
+
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={Final Project: Computer-Assisted Formalization of Mathematics MATH-GA 2650},
+  pdfauthor={Matan Tsafrir}
+}
+
+\graphicspath{{figures/}{../reports/}}
+
+\newcommand{\lean}{\textsc{Lean}}
+\newcommand{\reprover}{\textsc{ReProver}}
+
+\title{Final Project: Computer-Assisted Formalization of Mathematics\\
+MATH-GA 2650}
+\author{Matan Tsafrir}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+% Summarize the problem, method, main experiment, and principal numerical result.
+\end{abstract}
+
+\section{Introduction and Motivation}
+\label{sec:introduction}
+
+% Motivate learned Lean feedback and state the central research question.
+% List the project's main contributions.
+
+\section{Background}
+\label{sec:background}
+
+This section introduces three components used in the project.
+
+\subsection{ReProver}
+\label{subsec:reprover}
+
+ReProver is a neural theorem prover for Lean 4~\cite{yang2023leandojo}.
+Given the current proof state, its tactic-generation model proposes ranked
+candidates for the next tactic.
+
+ReProver has two roles in this project. First, we use its suggestions to add
+alternative proof attempts to the code--Infoview dataset
+(Section~\ref{sec:dataset}) and to construct the transition dataset
+(Section~\ref{sec:outcome-prediction}). Later, we use its tactic-generation
+model as the base tactic generator in our controlled proof search
+(Section~\ref{sec:guided-search}). In each setting, we request five candidate
+tactics at every selected proof state.
+
+\subsection{Qwen2.5-Coder-3B}
+\label{subsec:qwen}
+
+Qwen2.5-Coder is a family of language models designed for programming
+tasks~\cite{hui2024qwen}. We use its 3B-parameter base model because it is
+small enough to fine-tune with our available resources.
+
+Qwen2.5-Coder-3B has two roles in this project. First, we fine-tune it to
+predict Lean Infoview feedback from Lean code
+(Section~\ref{sec:state-prediction}). Second, we use its internal
+representations as inputs to the linear classifiers described in
+Section~\ref{subsec:probes}.
+
+\subsection{Linear Probing}
+\label{subsec:probes}
+
+A linear probe is a simple classifier trained on the internal
+representations of a frozen model~\cite{alain2016probes}. We extract a
+representation from each model layer and train a separate classifier to
+predict a target label. The language model itself is not changed during
+this process.
+
+If a probe performs well, this shows that the relevant information is
+accessible through a simple linear rule. It does not show that the model
+itself uses that information when producing its output.
+
+\section{Constructing the Code--Infoview Dataset}
+\label{sec:dataset}
+
+The rest of this report describes the project. We began by building a dataset
+for fine-tuning Qwen2.5-Coder-3B to predict Infoview feedback from Lean code.
+
+Each example pairs a snapshot of Lean code with the Infoview feedback displayed
+at that point. This section explains how we collected and filtered the examples,
+then divided them into training, validation, and test sets.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        examplebox/.style={
+            draw,
+            rounded corners,
+            align=left,
+            inner sep=7pt,
+            minimum height=2.5cm,
+            font=\ttfamily\small
+        }
+    ]
+        \node[
+            examplebox,
+            text width=0.43\textwidth,
+            label=above:{\normalfont\bfseries Input $x$: partial Lean code}
+        ] (input) {
+            theorem swap (P Q : Prop)\\
+            \quad (h : P $\land$ Q) : Q $\land$ P := by\\
+            \quad constructor\\
+            \quad $\cdot$ exact h.2\\
+            \quad $\cdot$ \textless INFOVIEW\textgreater
+        };
+
+        \node[
+            examplebox,
+            text width=0.28\textwidth,
+            right=1.35cm of input,
+            label=above:{\normalfont\bfseries Target $y$: Infoview}
+        ] (target) {
+            P Q : Prop\\
+            h : P $\land$ Q\\
+            $\vdash$ P
+        };
+
+        \draw[->, thick] (input) -- (target);
+    \end{tikzpicture}
+    \caption{Structure of a code--Infoview example. The partial Lean code ends
+    at the selected cursor position, and the \texttt{<INFOVIEW>} marker
+    separates the input from its target.}
+    \label{fig:code-infoview-example}
+\end{figure}
+
+\subsection{Extracting Code--Infoview Snapshots}
+\label{subsec:snapshot-extraction}
+
+We curated a dataset of 192,174 Lean code snapshots paired with their
+corresponding Infoview feedback. We started by selecting 281 files from
+Mathlib~\cite{mathlib2020} covering logic, sets, finite collections,
+natural and integer arithmetic, and order intervals. These files contained
+9,511 completed proofs.
+
+To capture how the Infoview changes while a proof is being written, we used
+Lean's parser to select many cursor positions throughout each proof. At each
+position, the input contained the relevant context and the theorem up to the
+cursor, but not the rest of the proof. The target contained the goals and
+diagnostic messages reported by Lean at that position. We also recorded one
+additional snapshot after the proof was completed. This initial extraction
+produced 151,456 snapshots.
+
+Mathlib is a curated collection of completed proofs, so it mainly shows
+successful proof paths. An Infoview predictor used during automated proof
+search must also handle proposed tactics that fail or make no progress. We
+therefore wanted the dataset to contain both successful code and unsuccessful
+proof attempts.
+
+To create these additional examples, we selected up to three open locations
+from each eligible proof and asked ReProver for five candidate tactics at each
+location. Each candidate was added to the existing code and checked by Lean.
+This produced 42,940 additional code--Infoview pairs before filtering.
+
+\subsection{Filtering and Dataset Splits}
+
+Before finalizing the dataset, we removed 29 examples whose Infoview targets
+contained at least 10,000 characters. These unusually long outputs would have
+required disproportionate computation during training. We also removed 2,193
+ReProver examples whose exact input was already present among the original
+Mathlib snapshots. All other examples were retained, leaving 192,174 distinct
+input--target pairs.
+
+We divided the original proofs into training, validation, and test sets using
+an 80/10/10 split. Every snapshot from the same proof, including its ReProver
+examples, remained in the same split. This prevents the model from being
+trained on one part of a proof and evaluated on another part of the same proof.
+
+\begin{table}[ht]
+    \centering
+    \begin{tabular}{lrrrr}
+        \toprule
+        Split & Proofs & Mathlib & ReProver & Total \\
+        \midrule
+        Training   & 7,609 & 123,232 & 32,881 & 156,113 \\
+        Validation &   951 &  13,718 &  3,831 &  17,549 \\
+        Test       &   951 &  14,477 &  4,035 &  18,512 \\
+        \midrule
+        Total      & 9,511 & 151,427 & 40,747 & 192,174 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Proof-disjoint dataset splits.}
+    \label{tab:dataset-splits}
+\end{table}
+
+We checked that no code example appeared twice, that no input was paired with
+two different targets, and that no proof appeared in more than one split.
+
+\section{Proof-State Prediction}
+\label{sec:state-prediction}
+
+The code--Infoview dataset was used to fine-tune Qwen2.5-Coder-3B to
+predict Lean feedback from code. The goal was to test whether a small code
+model could approximate Lean proof states, and whether this training would
+make information about those states more accessible in its internal
+representations. This section describes the fine-tuning process, held-out
+evaluation, and proof-state probing results.
+
+\subsection{Fine-Tuning Qwen2.5-Coder-3B}
+
+We performed full-parameter supervised fine-tuning. For each example, the
+model received the Lean code followed by an \texttt{<INFOVIEW>} marker and was
+trained to generate the corresponding Infoview target. We used standard
+next-token cross-entropy loss.
+The loss was applied only to the Infoview target and end-of-sequence token, not
+to the Lean code.
+
+We trained on all 156,113 training examples for three epochs, without
+truncating any examples.
+
+To limit the cost of repeated validation, every 1,000 steps we evaluated the
+current checkpoint on the same fixed set of 200 validation examples. At the
+end of training, we selected the checkpoint
+with the lowest loss on this set.\footnote{Limitations of this
+checkpoint-selection procedure are discussed in
+Section~\ref{subsec:limitations}.} The test set was not used during training or
+checkpoint selection.
+
+\subsection{Held-Out Evaluation}
+
+We evaluated the base and fine-tuned models on all 18,512 examples in the
+untouched test set. Both models received the same inputs and used the same
+generation settings.
+
+\begin{table}[ht]
+    \centering
+    \begin{tabular}{lrr}
+        \toprule
+        Metric & Base model & Fine-tuned model \\
+        \midrule
+        Valid Infoview format & 0.00\% & 99.71\% \\
+        Exact Infoview match & 0.00\% & 46.63\% \\
+        Correct goals/no-goals state & 0.00\% & 93.77\% \\
+        \bottomrule
+    \end{tabular}
+    \caption{Base and fine-tuned model performance on the untouched test set.
+    An exact Infoview match requires complete agreement with Lean's output,
+    including its goals and diagnostics.}
+    \label{tab:proof-state-evaluation}
+\end{table}
+
+Qwen2.5-Coder-3B is a general-purpose code model, and the base version had not
+received task-specific training for Infoview prediction or for our tagged
+output format. Unsurprisingly, it did not follow the required Infoview format
+and usually continued generating Lean code instead.
+
+After fine-tuning, the model produced valid Infoview outputs in 99.71\% of
+examples and correctly identified whether goals remained in 93.77\%.
+
+Reproducing the exact proof state was harder. The fine-tuned model reproduced
+the complete goal section in 60.83\% of examples. Among test examples with
+active goals, the model reproduced all goals exactly in 33.04\% of cases.
+
+Overall, the comparison shows that fine-tuning successfully taught the model
+to generate a useful but imperfect approximation of Lean's Infoview. This
+evaluation does not determine what proof-state information was present in the
+models' internal representations, which we examine next.
+
+\subsection{Proof-State Probing}
+
+To investigate what proof-state information the models' internal
+representations contain, we trained small classifiers on those
+representations. We considered a three-class task: zero goals, one goal, or
+multiple goals.
+
+We froze both models and trained a separate linear classifier for each
+internal representation using the validation set. We evaluated the classifiers
+on the untouched test set, using the same examples and procedure for both
+models. Because the classes were not equally common, we report balanced
+accuracy. Chance performance was 33.3\%.
+
+The best base-model classifier achieved 71.7\% balanced accuracy, while the
+best fine-tuned-model classifier achieved 88.6\%. The difference grew in the
+later layers. At layer 35, accuracy increased from 65.0\% to 88.1\%, a gain
+of 23.1 percentage points.
+
+Figure~\ref{fig:proof-state-probes} shows the layer-by-layer results.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.65\textwidth]
+        {goal_count_probe_layer_curve.png}
+    \caption{Balanced accuracy of three-class goal-count probes across model
+    representations. Shaded regions are 95\% proof-level bootstrap intervals.}
+    \label{fig:proof-state-probes}
+\end{figure}
+
+\paragraph{Controlling for Potential Shortcuts.}
+
+We performed two checks to guard against misleading probe results:
+
+\begin{itemize}
+    \item \textbf{Random labels.} We trained classifiers using randomly
+    shuffled labels. Across 20 shuffles at every layer, their mean balanced
+    accuracy remained within three percentage points of the 33.3\% chance
+    level. This shows that the probing procedure did not recover arbitrary
+    labels.
+
+    \item \textbf{Matched test.} Input length and data source could correlate
+    with the labels and provide shortcuts for the classifier. We therefore
+    evaluated the same classifiers on a matched test set. For every
+    combination of input length and data source, we retained the same number
+    of examples from each class. These two features could therefore no longer
+    make one label more likely than another. The largest gain from fine-tuning
+    was 22.8 percentage points, compared with 23.1 points on the full test
+    set.
+\end{itemize}
+
+These checks suggest that the observed improvement was not explained by input
+length, data source, or the probing procedure itself.
+
+\paragraph{Main finding.}
+
+Proof-state information was already accessible in the base model's
+representations, even though the base model was poor at generating Infoview
+feedback. Fine-tuning made this information more accessible, especially in
+later layers.
+
+\section{Predicting Tactic Outcomes}
+\label{sec:outcome-prediction}
+
+The proof-state experiments showed that useful information could be
+classified from the model's internal representations. To use this information
+during proof search, we needed to predict the effect of a proposed tactic. We
+therefore constructed a transition dataset and used it to train classifiers
+that distinguish four possible outcomes.
+
+\subsection{Verified Transition Dataset}
+
+Predicting a tactic's outcome requires paired observations: the proof state
+before the tactic and the state after attempting it. This subsection describes
+how we constructed a verified transition dataset that can be used to train a
+model for this task.
+
+\paragraph{Selecting Proof Locations.}
+
+We began with the 9,511 completed Mathlib proofs described in
+Section~\ref{subsec:snapshot-extraction}. Of these, 4,123 were written using
+\texttt{by} and contained at least one valid location with active goals. For
+each eligible proof, we selected one such cursor position using a fixed seed.
+Of the selected locations, 3,146 were immediately after \texttt{by},
+while 977 occurred later in the proof.
+
+The existing proof-level split was preserved, giving 3,338 training
+locations, 397 validation locations, and 388 test locations.
+
+\paragraph{Generating and Labeling Candidate Tactics.}
+
+At each location, we recorded the current Infoview state. ReProver then
+generated five candidate tactics. Each candidate was added to the proof prefix
+and checked by Lean. We compared the states before and after the attempted
+tactic and assigned one of four labels: \textbf{Error} if Lean rejected the
+candidate, \textbf{Unchanged} if Lean accepted it without changing the proof
+state, \textbf{Changed/open} if the state changed but goals remained, and
+\textbf{Closed} if the candidate completed the proof.\footnote{Limitations of
+the transition dataset are discussed in Section~\ref{subsec:limitations}.}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        transitionbox/.style={
+            draw,
+            rounded corners,
+            align=left,
+            inner sep=5pt,
+            minimum height=1.55cm,
+            font=\small
+        }
+    ]
+        \node[
+            transitionbox,
+            text width=0.42\textwidth,
+            label=above:{\normalfont\bfseries Input $x$}
+        ] (transition-input) {
+            Proof prefix\\[1pt]
+            Initial Infoview\\[1pt]
+            ReProver candidate tactic
+        };
+
+        \node[
+            transitionbox,
+            text width=0.27\textwidth,
+            right=1.35cm of transition-input,
+            label=above:{\normalfont\bfseries Target $y$}
+        ] (transition-target) {
+            Resulting Infoview\\[1pt]
+            Outcome label
+        };
+
+        \draw[->, thick] (transition-input) -- (transition-target);
+    \end{tikzpicture}
+    \caption{Structure of a verified transition example.}
+    \label{fig:verified-transition-example}
+\end{figure}
+
+\begin{table}[ht]
+    \centering
+    \begin{tabular}{lrrrrr}
+        \toprule
+        Split & Error & Unchanged & Changed/open & Closed & Total \\
+        \midrule
+        Training   & 9,655 & 89 & 5,870 & 1,076 & 16,690 \\
+        Validation & 1,195 & 15 & 658 & 117 & 1,985 \\
+        Test       & 1,127 & 6 & 662 & 145 & 1,940 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Verified tactic transitions and their Lean-derived outcomes.}
+    \label{tab:transition-outcomes}
+\end{table}
+
+Table~\ref{tab:transition-outcomes} summarizes the final transition dataset by
+split and outcome.
+
+\subsection{Four-Way Outcome Classifier}
+\label{subsec:outcome-classifier}
+
+We used the transition dataset to test whether tactic outcomes could be
+predicted from the models' internal representations.
+
+\paragraph{Classifier Training and Evaluation.}
+
+We kept both Qwen models frozen and trained a separate linear classifier for
+each layer.
+
+For each example, each model received a partial Lean proof followed by one
+candidate tactic. It did not receive either Infoview state. Each classifier
+predicted one of the four outcomes, using Lean's evaluation as the correct
+label.
+
+We trained the classifiers using the training and validation sets
+together and evaluated them on the test set.\footnote{We first used the
+validation set to select the regularization strength. We then refitted each
+classifier on all training and validation examples. The test set was not used
+for training or selection.}
+
+The four outcomes were not equally common. Therefore, we used class-weighted
+training and report balanced accuracy.\footnote{Balanced accuracy is the
+average recall across the four outcome classes.} Chance performance was 25\%.
+
+\paragraph{Results and Classifier Selection.}
+
+Across all layers, the best base-model classifier achieved 76.4\% balanced
+accuracy, while the best fine-tuned-model classifier achieved
+83.0\%.\footnote{As a random-label control, we repeated the experiment with
+shuffled labels. Across 20 shuffles for every representation, mean balanced
+accuracy remained within five percentage points of the 25\% chance level.}
+Both results occurred at layer 11. This represents a moderate relative
+improvement of 8.6\% over the base-model result.
+
+Because the search experiment described in Section~\ref{sec:guided-search}
+was evaluated on test proofs, we selected its classifier without looking at
+test performance. Layer 29 achieved the highest validation accuracy and was
+therefore selected. However, it achieved only 73.4\% balanced accuracy on the
+test set, compared with the retrospective best result of 83.0\% at layer
+11.\footnote{Limitations of the outcome-classification experiment are
+discussed in Section~\ref{subsec:limitations}.}
+
+Overall, tactic outcomes could be classified from the internal representations
+of both models. Fine-tuning improved this information only moderately, and the
+validation-selected classifier remained imperfect. Nevertheless, it provided
+a nontrivial signal that could be tested as guidance during proof search.
+
+\section{Classifier-Guided Proof Search}
+\label{sec:guided-search}
+
+We next tested whether the validation-selected classifier could improve a
+controlled search using ReProver's tactic generator under a fixed Lean-call
+budget.
+
+\subsection{Search Policies}
+\label{subsec:search-policies}
+
+We compared three ways of handling ReProver's five candidates at each reached
+proof state. All three used the same controlled depth-first
+search.\footnote{At each proof state, the search tries candidates in the
+policy's chosen order. If a candidate produces a new state with open goals,
+the search continues from that state. If the branch is exhausted, it returns
+to the most recent earlier state and tries its next unused candidate.}
+
+\begin{itemize}
+    \item \textbf{Ordinary search} tried the five candidates in the local
+    order produced by ReProver. It did not use ReProver's native best-first
+    search, but instead used our controlled depth-first
+    search.\footnote{Comparing the classifier-guided search with ReProver's
+    complete native search procedure is discussed as future work in
+    Section~\ref{subsec:limitations}.}
+
+    \item \textbf{Reorder-only search} used the classifier to estimate the
+    outcome of each candidate. It tried candidates with a higher predicted
+    probability of changing the proof state or closing the proof first. No
+    candidate was removed.
+
+    \item \textbf{Reorder-and-prune search} used the same classifier-based
+    ordering. In addition, if all five candidates were predicted to cause an
+    error or leave the state unchanged, the policy backtracked without
+    spending any of the theorem's Lean-call budget.
+\end{itemize}
+
+When two policies reached the same proof state, we gave them the same set of
+five ReProver-generated candidates. However, changing their order could lead
+the policies to different later states and therefore to different subsequent
+candidate sets.
+
+\subsection{Controlled Search Setup}
+
+We evaluated the search policies on the same 388 theorems in the test split
+of the transition dataset. For each theorem, we removed the original Mathlib
+proof and kept the code only through \texttt{by}. The three policies then
+attempted the theorem independently from this same starting point.
+
+All three policies received the same total budget of Lean calls. This budget
+covered the entire proof attempt and did not reset at each proof state.
+
+At every proof state reached by a policy, ReProver generated five complete
+candidate tactics. For every candidate checked by Lean:
+
+\begin{itemize}
+    \item if it closed the proof, the search succeeded;
+    \item if it changed the state but left goals open, the search followed
+    that branch;
+    \item if it caused an error or left the state unchanged, the search tried
+    the next candidate;
+    \item if the theorem-wide Lean-call budget was exhausted before the proof
+    closed, the search stopped and the theorem was counted as unsolved.
+\end{itemize}
+
+We measured how many theorems each policy solved within budgets of 5, 10, 25,
+and 50 Lean calls.
+
+\section{Results}
+\label{sec:results}
+
+This section presents the results of the three search policies.
+
+\subsection{Effect of Candidate Reordering (Without Pruning)}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{r rrr rrr}
+\toprule
+& \multicolumn{3}{c}{Theorems proved} &
+\multicolumn{3}{c}{Total Lean calls} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\shortstack{Lean-call budget\\per theorem} & Ordinary & Reordered & Change &
+Ordinary & Reordered & Reduction \\
+\midrule
+5  & 68  & 85  & +25.0\% & 1,743 & 1,670 & 4.2\% \\
+10 & 82  & 93  & +13.4\% & 2,930 & 2,785 & 4.9\% \\
+25 & 100 & 103 & +3.0\%  & 5,167 & 4,918 & 4.8\% \\
+50 & 106 & 105 & -0.9\%  & 7,311 & 7,053 & 3.5\% \\
+\bottomrule
+\end{tabular}
+\caption{Theorems proved and total Lean calls used across all 388 theorem
+attempts at each theorem-wide budget.}
+\label{tab:reordering-results}
+\end{table}
+
+\paragraph{Main finding.}
+
+Classifier-based reordering made the controlled search more effective when
+Lean calls were limited. It solved 25.0\% more theorems at a budget of five
+calls and 13.4\% more at a budget of ten calls. The difference became smaller
+at 25 calls and disappeared at 50 calls. It also used fewer total Lean calls
+at every budget. The classifier therefore provided useful prioritization
+under limited budgets, but did not improve the solve rate at the largest
+tested budget.
+
+\subsection{Effect of Pruning Predicted Dead Ends}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{r rrr rrr}
+\toprule
+& \multicolumn{3}{c}{Theorems proved} &
+\multicolumn{3}{c}{Total Lean calls} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\shortstack{Lean-call budget\\per theorem}
+& Ordinary & Pruned & Change
+& Ordinary & Pruned & Reduction \\
+\midrule
+5  & 68  & 83  & +22.1\% & 1,743 & 1,294 & 25.8\% \\
+10 & 82  & 91  & +11.0\% & 2,930 & 2,255 & 23.0\% \\
+25 & 100 & 100 & 0.0\%   & 5,167 & 4,163 & 19.4\% \\
+50 & 106 & 102 & -3.8\%  & 7,311 & 6,150 & 15.9\% \\
+\bottomrule
+\end{tabular}
+\caption{Theorems proved and total Lean calls used by ordinary and
+reorder-and-prune search across all 388 theorem attempts.}
+\label{tab:pruning-results}
+\end{table}
+
+\paragraph{Main finding.}
+
+Pruning improved the efficiency of the guided search. At a budget of five
+calls, it solved 22.1\% more theorems while using 25.8\% fewer Lean calls. At
+ten calls, it solved 11.0\% more while using 23.0\% fewer calls. At 25 calls,
+it preserved the ordinary search's solve count while using 19.4\% fewer
+calls. At 50 calls, it used 15.9\% fewer calls but solved 3.8\% fewer
+theorems. Pruning therefore improved both efficiency and success under tight
+budgets, but introduced a trade-off at the largest tested budget.
+
+\paragraph{Pruning reliability.}
+
+To examine this trade-off, we separately asked Lean to check all five
+candidates at each of the 190 pruned proof states.\footnote{These 950 audit
+checks did not affect the search or count against its budget.} We found that
+128 decisions (67.4\%) were safe, meaning that every candidate caused an error
+or left the state unchanged. The other 62 decisions (32.6\%) discarded at
+least one candidate that changed the state or closed the proof. Pruning
+therefore avoided many unproductive Lean calls, but sometimes abandoned a
+branch that could still make progress. A more accurate tactic-outcome
+classifier could improve this trade-off.
+
+\section{Discussion, Limitations, and Future Work}
+\label{sec:discussion}
+
+\subsection{Discussion}
+\label{subsec:discussion}
+
+This project asked whether a small model can learn useful representations of
+Lean feedback and whether those representations can improve proof search. The
+results give a qualified positive answer to both parts of this question.
+
+The probing experiments showed that information about the proof state could
+be classified from Qwen's internal representations. Fine-tuning on Infoview
+prediction made this information easier to classify. This shows that the
+model learned representations that contain useful information about Lean
+feedback.
+
+The search experiments tested whether these representations could also have
+practical value. A classifier trained on them provided a useful signal for
+ordering ReProver candidates and pruning branches. Under limited Lean-call
+budgets, this guidance allowed the search to solve more theorems while using
+fewer Lean calls. The advantage became smaller as the budget increased, and
+pruning occasionally discarded productive branches.
+
+Taken together, these results provide a proof of concept for using a learned
+tactic-outcome classifier to guide proof search. Such a classifier could guide
+a small prover or be added to a more capable prover. It could potentially
+reduce the number of calls to Lean while preserving most of the prover's
+proving ability. Our experiments do not yet establish this result for a
+full-scale prover, but show that the approach is worth testing.
+
+\subsection{Limitations and Future Work}
+\label{subsec:limitations}
+
+\begin{itemize}
+    \item \textbf{Model selection.} The fine-tuned Qwen checkpoint was
+    selected using a fixed sample of only 200 validation examples. Classifier
+    selection was also unstable: the validation-selected layer achieved
+    73.4\% balanced accuracy on the test set, while the best layer in
+    retrospective analysis achieved 83.0\%. Limiting validation in this way
+    kept the proof-of-concept within its computational budget. Future work
+    should evaluate checkpoints on the full validation set and use a larger
+    transition validation set when selecting the classifier representation.
+
+    \item \textbf{Transition data and outcome model.} The transition dataset
+    contains only tactics generated by ReProver, so the classifier may have
+    learned patterns specific to its suggestions. The outcome classes were
+    also highly unbalanced, and the test set contained only six unchanged
+    examples. A stronger dataset should include candidates from multiple
+    generators and deliberately collect more examples of rare outcomes. Qwen
+    could then be trained directly for tactic-outcome prediction rather than
+    relying only on representations learned through Infoview prediction.
+
+    \item \textbf{Search evaluation.} The search experiment used one ReProver
+    model, one controlled search procedure, and 388 Mathlib theorems from the
+    same general domain as the dataset. An important next step is therefore to
+    compare the classifier-guided search with ReProver's complete native search
+    procedure and with a random candidate ordering. The classifier should also
+    be incorporated into a best-first search to test whether its guidance helps
+    beyond our controlled depth-first setting. These comparisons would place
+    the performance of our controlled classifier-guided search in a clearer
+    context. Future experiments should also test other theorem distributions
+    and tactic generators, while measuring both Lean calls and end-to-end
+    runtime.
+\end{itemize}
+
+\section{Artifact and Reproducibility}
+\label{sec:artifact}
+
+% Identify the principal Lean/Python artifacts, reports, tests, and reproduction path.
+
+The ReProver checkpoint used in the experiments is
+\href{https://huggingface.co/kaiyuy/leandojo-lean4-tacgen-byt5-small}
+{\texttt{kaiyuy/leandojo-lean4-tacgen-byt5-small}}.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

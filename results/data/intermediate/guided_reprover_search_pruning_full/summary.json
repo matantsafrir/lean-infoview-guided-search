@@ -1,0 +1,192 @@
+{
+  "audit_physical_lean_evaluations": 950,
+  "budget_curve": [
+    {
+      "baseline": 68,
+      "guided": 85,
+      "guided_minus_baseline": 17,
+      "guided_pruned": 83,
+      "guided_pruned_minus_baseline": 15,
+      "guided_pruned_minus_guided": -2,
+      "lean_call_budget": 5
+    },
+    {
+      "baseline": 82,
+      "guided": 93,
+      "guided_minus_baseline": 11,
+      "guided_pruned": 91,
+      "guided_pruned_minus_baseline": 9,
+      "guided_pruned_minus_guided": -2,
+      "lean_call_budget": 10
+    },
+    {
+      "baseline": 100,
+      "guided": 103,
+      "guided_minus_baseline": 3,
+      "guided_pruned": 100,
+      "guided_pruned_minus_baseline": 0,
+      "guided_pruned_minus_guided": -3,
+      "lean_call_budget": 25
+    },
+    {
+      "baseline": 106,
+      "guided": 105,
+      "guided_minus_baseline": -1,
+      "guided_pruned": 102,
+      "guided_pruned_minus_baseline": -4,
+      "guided_pruned_minus_guided": -3,
+      "lean_call_budget": 50
+    }
+  ],
+  "calls_saved_on_jointly_solved": {
+    "count": 103,
+    "mean_baseline_minus_guided": 2.281553,
+    "median_baseline_minus_guided": 0
+  },
+  "classifier_selection": {
+    "layer": 29,
+    "representation_name": "transformer_layer_29",
+    "selected_inverse_strength_C": 0.01,
+    "validation_balanced_accuracy": 0.841054,
+    "weights": "data/intermediate/transition_outcome_probe/probes/sft/layer-29/probe.npz"
+  },
+  "config": {
+    "candidates_per_state": 5,
+    "classifier": {
+      "discard_candidates": false,
+      "model": "artifacts/qwen_sft_full/final",
+      "ordering": "closed, changed_open, unchanged, error; ReProver rank breaks ties",
+      "selection": "highest validation balanced accuracy only",
+      "unanimous_bad_pruning": true
+    },
+    "lean_call_budget": 50,
+    "max_rounds": 32,
+    "policies": [
+      "baseline",
+      "guided",
+      "guided_pruned"
+    ],
+    "reported_budgets": [
+      5,
+      10,
+      25,
+      50
+    ],
+    "reprover": {
+      "batch_size": 4,
+      "generation_method": "deterministic_beam_search",
+      "max_input_tokens": 2300,
+      "max_new_tokens": 128,
+      "max_state_utf8_bytes": 2299,
+      "model": "kaiyuy/leandojo-lean4-tacgen-byt5-small",
+      "revision": "main"
+    },
+    "search": {
+      "guided_policy": "hard classifier outcome then ReProver rank",
+      "guided_pruned_policy": "guided ordering; prune a node when every candidate is predicted error or unchanged",
+      "method": "depth_first_with_backtracking",
+      "ordinary_policy": "ReProver rank"
+    },
+    "seed": "guided-reprover-search-v1",
+    "split": "test"
+  },
+  "config_sha256": "c340879d92490cdf4db4afe557ebf07883426c75ca33e088a7df47a553d9dae3",
+  "experiment": "ordinary_vs_classifier_guided_reprover_search",
+  "paired_comparisons": {
+    "guided": {
+      "calls_saved_on_jointly_solved": {
+        "count": 103,
+        "mean_baseline_minus_other": 2.281553,
+        "median_baseline_minus_other": 0
+      },
+      "outcomes": {
+        "baseline_only": 3,
+        "both_solved": 103,
+        "neither_solved": 280,
+        "other_only": 2
+      }
+    },
+    "guided_pruned": {
+      "calls_saved_on_jointly_solved": {
+        "count": 100,
+        "mean_baseline_minus_other": 2.36,
+        "median_baseline_minus_other": 0.0
+      },
+      "outcomes": {
+        "baseline_only": 6,
+        "both_solved": 100,
+        "neither_solved": 280,
+        "other_only": 2
+      }
+    }
+  },
+  "paired_outcomes": {
+    "baseline_only": 3,
+    "both_solved": 103,
+    "guided_only": 2,
+    "neither_solved": 280
+  },
+  "parts": 8,
+  "physical_lean_evaluations": 11285,
+  "policies": {
+    "baseline": {
+      "mean_calls_for_solved": 7.264151,
+      "median_calls_for_solved": 3.0,
+      "solve_rate": 0.273196,
+      "solved": 106,
+      "statuses": {
+        "budget_exhausted": 71,
+        "dead_end": 208,
+        "round_limit": 3,
+        "solved": 106
+      },
+      "total_logical_lean_calls": 7311
+    },
+    "guided": {
+      "mean_calls_for_solved": 4.190476,
+      "median_calls_for_solved": 2,
+      "solve_rate": 0.270619,
+      "solved": 105,
+      "statuses": {
+        "budget_exhausted": 73,
+        "dead_end": 208,
+        "round_limit": 2,
+        "solved": 105
+      },
+      "total_logical_lean_calls": 7053
+    },
+    "guided_pruned": {
+      "mean_calls_for_solved": 4.068627,
+      "median_calls_for_solved": 2.0,
+      "solve_rate": 0.262887,
+      "solved": 102,
+      "statuses": {
+        "budget_exhausted": 72,
+        "dead_end": 214,
+        "solved": 102
+      },
+      "total_logical_lean_calls": 6150
+    }
+  },
+  "pruning_audit": {
+    "candidate_actual_outcomes": {
+      "changed_open": 77,
+      "closed": 2,
+      "error": 871
+    },
+    "candidate_predictions": {
+      "error": 937,
+      "unchanged": 13
+    },
+    "completed_audits": 190,
+    "incomplete_audits": 0,
+    "nodes_pruned": 190,
+    "safe_prune_rate": 0.673684,
+    "safe_prunes": 128,
+    "theorems_with_pruning": 146,
+    "unsafe_prunes": 62
+  },
+  "schema_version": "1.1.0",
+  "state": "complete",
+  "theorems": 388
+}

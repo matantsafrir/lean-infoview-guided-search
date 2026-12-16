@@ -1,0 +1,1411 @@
+{
+  "schema_version": "1.0.0",
+  "name": "elementary_discrete_math",
+  "files": [
+    {
+      "module": "Mathlib.Logic.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Basic.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Denumerable",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Denumerable.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Embedding.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Embedding/Basic.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Embedding.Set",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Embedding/Set.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Encodable.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Encodable/Basic.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Encodable.Lattice",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Encodable/Lattice.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Encodable.Pi",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Encodable/Pi.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Array",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Equiv/Array.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Equiv/Basic.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Bool",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Equiv/Bool.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Defs",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Equiv/Defs.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Embedding",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Equiv/Embedding.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Fin.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Equiv/Fin/Basic.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Fin.Rotate",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Equiv/Fin/Rotate.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Finset",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Equiv/Finset.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Fintype",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Equiv/Fintype.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Functor",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Equiv/Functor.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.List",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Equiv/List.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Multiset",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Equiv/Multiset.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Nat",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Equiv/Nat.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Option",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Equiv/Option.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Pairwise",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Equiv/Pairwise.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.PartialEquiv",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Equiv/PartialEquiv.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Prod",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Equiv/Prod.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Set",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Equiv/Set.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Sum",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Equiv/Sum.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.ExistsUnique",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/ExistsUnique.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Function.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Function/Basic.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Function.Coequalizer",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Function/Coequalizer.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Function.CompTypeclasses",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Function/CompTypeclasses.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Function.Conjugate",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Function/Conjugate.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Function.Defs",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Function/Defs.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Function.DependsOn",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Function/DependsOn.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Function.FiberPartition",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Function/FiberPartition.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Function.FromTypes",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Function/FromTypes.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Function.Iterate",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Function/Iterate.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Function.OfArity",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Function/OfArity.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Function.ULift",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Function/ULift.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.IsEmpty.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/IsEmpty/Basic.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.IsEmpty.Defs",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/IsEmpty/Defs.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.IsEmpty",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/IsEmpty.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Lemmas",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Lemmas.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Nonempty",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Nonempty.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Nontrivial.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Nontrivial/Basic.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Nontrivial.Defs",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Nontrivial/Defs.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.OpClass",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/OpClass.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Pairwise",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Pairwise.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Relation",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Relation.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Relator",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Relator.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Logic.Unique",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Logic/Unique.lean",
+      "area": "logic"
+    },
+    {
+      "module": "Mathlib.Data.Set.Accumulate",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Accumulate.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Basic.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.BoolIndicator",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/BoolIndicator.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.BooleanAlgebra",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/BooleanAlgebra.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.CoeSort",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/CoeSort.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Constructions",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Constructions.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Defs",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Defs.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Disjoint",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Disjoint.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Dissipate",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Dissipate.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Enumerate",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Enumerate.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Finite.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Finite/Basic.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Finite.Lattice",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Finite/Lattice.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Finite.Lemmas",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Finite/Lemmas.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Finite.List",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Finite/List.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Finite.Monad",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Finite/Monad.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Finite.Powerset",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Finite/Powerset.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Finite.Range",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Finite/Range.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.FiniteExhaustion",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/FiniteExhaustion.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Function",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Function.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Image",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Image.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Inclusion",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Inclusion.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Insert",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Insert.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Lattice.Image",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Lattice/Image.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Lattice",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Lattice.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.List",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/List.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.MemPartition",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/MemPartition.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Monotone",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Monotone.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.NAry",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/NAry.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Notation",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Notation.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Operations",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Operations.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Opposite",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Opposite.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Order",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Order.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Pairwise.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Pairwise/Basic.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Pairwise.Chain",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Pairwise/Chain.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Pairwise.Lattice",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Pairwise/Lattice.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Pairwise.List",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Pairwise/List.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Piecewise",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Piecewise.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.PowersetCard",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/PowersetCard.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Prod",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Prod.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Restrict",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Restrict.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Sigma",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Sigma.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Subset",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Subset.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.Subsingleton",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Subsingleton.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Set.SymmDiff",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Set/SymmDiff.lean",
+      "area": "set"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Attach",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Attach.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Attr",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Attr.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Basic.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.BooleanAlgebra",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/BooleanAlgebra.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Card",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Card.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.CastCard",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/CastCard.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Dedup",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Dedup.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Defs",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Defs.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.DenselyOrdered",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/DenselyOrdered.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Density",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Density.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Disjoint",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Disjoint.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Empty",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Empty.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Erase",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Erase.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Filter",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Filter.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Fin",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Fin.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Fold",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Fold.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Image",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Image.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Insert",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Insert.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Interval",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Interval.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Max",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Max.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.NAry",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/NAry.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.NatAntidiagonal",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/NatAntidiagonal.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.NatDivisors",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/NatDivisors.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Option",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Option.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Order",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Order.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.PImage",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/PImage.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Pairwise",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Pairwise.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Pi",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Pi.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.PiInduction",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/PiInduction.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Piecewise",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Piecewise.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Powerset",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Powerset.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Preimage",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Preimage.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Prod",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Prod.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Range",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Range.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.SDiff",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/SDiff.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Sigma",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Sigma.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Slice",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Slice.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Sort",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Sort.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Sum",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Sum.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Sym",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Sym.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.SymmDiff",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/SymmDiff.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Union",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Union.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Finset.Update",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Update.lean",
+      "area": "finset"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Basic.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.BigOperators",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/BigOperators.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Card",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Card.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.CardEmbedding",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/CardEmbedding.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Defs",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Defs.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.EquivFin",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/EquivFin.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Fin",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Fin.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Inv",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Inv.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Lattice",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Lattice.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.List",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/List.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.OfMap",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/OfMap.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Option",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Option.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Order",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Order.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Parity",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Parity.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Perm",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Perm.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Pi",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Pi.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Pigeonhole",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Pigeonhole.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Powerset",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Powerset.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Prod",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Prod.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Quotient",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Quotient.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Sets",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Sets.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Shrink",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Shrink.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Sigma",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Sigma.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Sort",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Sort.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Sum",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Sum.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Units",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Units.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Vector",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/Vector.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.WithTopBot",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/WithTopBot.lean",
+      "area": "fintype"
+    },
+    {
+      "module": "Mathlib.Data.Finite.Card",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finite/Card.lean",
+      "area": "finite"
+    },
+    {
+      "module": "Mathlib.Data.Finite.Defs",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finite/Defs.lean",
+      "area": "finite"
+    },
+    {
+      "module": "Mathlib.Data.Finite.Perm",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finite/Perm.lean",
+      "area": "finite"
+    },
+    {
+      "module": "Mathlib.Data.Finite.Prod",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finite/Prod.lean",
+      "area": "finite"
+    },
+    {
+      "module": "Mathlib.Data.Finite.Set",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finite/Set.lean",
+      "area": "finite"
+    },
+    {
+      "module": "Mathlib.Data.Finite.Sigma",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finite/Sigma.lean",
+      "area": "finite"
+    },
+    {
+      "module": "Mathlib.Data.Finite.Sum",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finite/Sum.lean",
+      "area": "finite"
+    },
+    {
+      "module": "Mathlib.Data.Finite.Vector",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Finite/Vector.lean",
+      "area": "finite"
+    },
+    {
+      "module": "Mathlib.Data.Bool.AllAny",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Bool/AllAny.lean",
+      "area": "bool"
+    },
+    {
+      "module": "Mathlib.Data.Bool.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Bool/Basic.lean",
+      "area": "bool"
+    },
+    {
+      "module": "Mathlib.Data.Bool.Count",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Bool/Count.lean",
+      "area": "bool"
+    },
+    {
+      "module": "Mathlib.Data.Bool.Set",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Bool/Set.lean",
+      "area": "bool"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Basic.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.BinaryRec",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/BinaryRec.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.BitIndices",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/BitIndices.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Bits",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Bits.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Bitwise",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Bitwise.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.ChineseRemainder",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/ChineseRemainder.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Choose.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Choose/Basic.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Choose.Bounds",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Choose/Bounds.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Choose.Cast",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Choose/Cast.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Choose.Central",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Choose/Central.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Choose.Dvd",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Choose/Dvd.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Choose.Factorization",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Choose/Factorization.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Choose.Lucas",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Choose/Lucas.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Choose.Multinomial",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Choose/Multinomial.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Choose.Sum",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Choose/Sum.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Choose.Vandermonde",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Choose/Vandermonde.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Count",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Count.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Digits.Defs",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Digits/Defs.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Digits.Div",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Digits/Div.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Digits.Lemmas",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Digits/Lemmas.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Dist",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Dist.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.EvenOddRec",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/EvenOddRec.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Factorial.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Factorial/Basic.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Factorial.BigOperators",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Factorial/BigOperators.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Factorial.Cast",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Factorial/Cast.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Factorial.DoubleFactorial",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Factorial/DoubleFactorial.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Factorial.NatCast",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Factorial/NatCast.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Factorial.SuperFactorial",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Factorial/SuperFactorial.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Factorization.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Factorization/Basic.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Factorization.Defs",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Factorization/Defs.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Factorization.Divisors",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Factorization/Divisors.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Factorization.Induction",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Factorization/Induction.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Factorization.LCM",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Factorization/LCM.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Factorization.PrimePow",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Factorization/PrimePow.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Factorization.Root",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Factorization/Root.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Factors",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Factors.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Fib.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Fib/Basic.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Fib.Zeckendorf",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Fib/Zeckendorf.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Find",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Find.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.GCD.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/GCD/Basic.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.GCD.BigOperators",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/GCD/BigOperators.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.GCD.Prime",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/GCD/Prime.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Init",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Init.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Lattice",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Lattice.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.ModEq",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/ModEq.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Notation",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Notation.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.NthRoot.Defs",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/NthRoot/Defs.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Order.Lemmas",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Order/Lemmas.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.PSub",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/PSub.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Pairing",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Pairing.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Periodic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Periodic.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Prime.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Prime/Basic.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Prime.Defs",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Prime/Defs.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Prime.Factorial",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Prime/Factorial.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Prime.Infinite",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Prime/Infinite.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Prime.Int",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Prime/Int.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Prime.Nth",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Prime/Nth.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Prime.Pow",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Prime/Pow.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.PrimeFin",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/PrimeFin.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Set",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Set.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Size",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Size.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Sqrt",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Sqrt.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Squarefree",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Squarefree.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.SuccPred",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/SuccPred.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Totient",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Totient.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Upto",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Nat/Upto.lean",
+      "area": "nat"
+    },
+    {
+      "module": "Mathlib.Data.Int.AbsoluteValue",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/AbsoluteValue.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Data.Int.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/Basic.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Data.Int.Bitwise",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/Bitwise.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Data.Int.CardIntervalMod",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/CardIntervalMod.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Data.Int.DivMod",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/DivMod.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Data.Int.Fib.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/Fib/Basic.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Data.Int.Fib.Lemmas",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/Fib/Lemmas.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Data.Int.GCD",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/GCD.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Data.Int.Init",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/Init.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Data.Int.Interval",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/Interval.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Data.Int.LeastGreatest",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/LeastGreatest.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Data.Int.Lemmas",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/Lemmas.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Data.Int.Log",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/Log.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Data.Int.ModEq",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/ModEq.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Data.Int.NatAbs",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/NatAbs.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Data.Int.NatPrime",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/NatPrime.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Data.Int.Notation",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/Notation.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Data.Int.Order.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/Order/Basic.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Data.Int.Order.Lemmas",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/Order/Lemmas.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Data.Int.Range",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/Range.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Data.Int.Sqrt",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/Sqrt.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Data.Int.SuccPred",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Data/Int/SuccPred.lean",
+      "area": "int"
+    },
+    {
+      "module": "Mathlib.Order.Interval.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Order/Interval/Basic.lean",
+      "area": "interval"
+    },
+    {
+      "module": "Mathlib.Order.Interval.Finset.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Order/Interval/Finset/Basic.lean",
+      "area": "interval"
+    },
+    {
+      "module": "Mathlib.Order.Interval.Finset.Defs",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Order/Interval/Finset/Defs.lean",
+      "area": "interval"
+    },
+    {
+      "module": "Mathlib.Order.Interval.Finset.Fin",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Order/Interval/Finset/Fin.lean",
+      "area": "interval"
+    },
+    {
+      "module": "Mathlib.Order.Interval.Finset.Nat",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Order/Interval/Finset/Nat.lean",
+      "area": "interval"
+    },
+    {
+      "module": "Mathlib.Order.Interval.Finset.SuccPred",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Order/Interval/Finset/SuccPred.lean",
+      "area": "interval"
+    },
+    {
+      "module": "Mathlib.Order.Interval.Set.Basic",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Order/Interval/Set/Basic.lean",
+      "area": "interval"
+    },
+    {
+      "module": "Mathlib.Order.Interval.Set.Defs",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Order/Interval/Set/Defs.lean",
+      "area": "interval"
+    },
+    {
+      "module": "Mathlib.Order.Interval.Set.Disjoint",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Order/Interval/Set/Disjoint.lean",
+      "area": "interval"
+    },
+    {
+      "module": "Mathlib.Order.Interval.Set.Fin",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Order/Interval/Set/Fin.lean",
+      "area": "interval"
+    },
+    {
+      "module": "Mathlib.Order.Interval.Set.LinearOrder",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Order/Interval/Set/LinearOrder.lean",
+      "area": "interval"
+    },
+    {
+      "module": "Mathlib.Order.Interval.Set.Nat",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Order/Interval/Set/Nat.lean",
+      "area": "interval"
+    },
+    {
+      "module": "Mathlib.Order.Interval.Set.SuccOrder",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Order/Interval/Set/SuccOrder.lean",
+      "area": "interval"
+    },
+    {
+      "module": "Mathlib.Order.Interval.Set.SuccPred",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Order/Interval/Set/SuccPred.lean",
+      "area": "interval"
+    },
+    {
+      "module": "Mathlib.Order.Interval.Set.Union",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Order/Interval/Set/Union.lean",
+      "area": "interval"
+    },
+    {
+      "module": "Mathlib.Order.Interval.Set.UnorderedInterval",
+      "file": "lean/.lake/packages/mathlib/Mathlib/Order/Interval/Set/UnorderedInterval.lean",
+      "area": "interval"
+    }
+  ]
+}
