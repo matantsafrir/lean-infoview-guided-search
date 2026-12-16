@@ -22,6 +22,7 @@ data/shards/
 data/archives/
 artifacts/
 checkpoints/
+release-assets/
 *.safetensors
 *.npz
 *.npy

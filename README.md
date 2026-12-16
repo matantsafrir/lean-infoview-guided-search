@@ -23,6 +23,8 @@ The final report is available at [`writeup/final_project.pdf`](writeup/final_pro
   evaluation, probing, transition labeling, and guided search.
 - `lean/`: Lean extraction utilities and a pinned Lean/Mathlib environment.
 - `manifests/`: fixed Mathlib file selections used for data construction.
+- [`DATASETS.md`](DATASETS.md): schemas, counts, checksums, and release assets
+  for the three published datasets.
 - `hpc/`: launch scripts for the full experiments.
 - `tests/`: unit and integration tests.
 - `reports/`: compact reports and plots produced during the experiments.
