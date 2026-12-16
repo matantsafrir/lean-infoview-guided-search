@@ -26,6 +26,7 @@ release-assets/
 *.safetensors
 *.npz
 *.npy
+!results/data/intermediate/transition_outcome_probe/probes/sft/layer-29/probe.npz
 
 # Lean build output and downloaded dependencies
 lean/.lake/
