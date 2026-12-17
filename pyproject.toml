@@ -14,7 +14,7 @@ dependencies = []
 dev = [
     "numpy>=1.26",
     "pytest>=8",
-    "scikit-learn>=1.5,<2",
+    "scikit-learn>=1.5,<1.10",
 ]
 tokenizer = [
     "brotli>=1.2,<2",
@@ -26,7 +26,7 @@ baseline = [
 ]
 probe = [
     "numpy>=1.26",
-    "scikit-learn>=1.5,<2",
+    "scikit-learn>=1.5,<1.10",
     "torch>=2.2",
     "transformers>=4.51,<6",
 ]
