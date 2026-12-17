@@ -48,6 +48,7 @@ DEFAULT_REPROVER_PROPOSALS = DEFAULT_REPROVER_DIRECTORY / "proposals.jsonl"
 DEFAULT_REPROVER_RESULTS = DEFAULT_REPROVER_DIRECTORY / "results.jsonl"
 DEFAULT_REPROVER_SUMMARY = DEFAULT_REPROVER_DIRECTORY / "summary.json"
 DEFAULT_REPROVER_REPORT = PROJECT_ROOT / "reports" / "reprover_compatibility_pilot.md"
+_UNTRUSTED_PROOF_WORDS = re.compile(r"\b(?:sorry(?:Ax)?|admit)\b", re.IGNORECASE)
 
 GenerationFunction = Callable[
     [list[str], int], tuple[list[list[str]], dict[str, Any]]
@@ -578,7 +579,12 @@ def _default_reprover_generation(
 def _clean_reprover_tactic(raw_tactic: str) -> str:
     # ReProver's official interface documents these as premise-name markers that
     # must be removed before sending a tactic to Lean.
-    return raw_tactic.replace("<a>", "").replace("</a>", "").strip()
+    tactic = raw_tactic.replace("<a>", "").replace("</a>", "").strip()
+    # Lean accepts `sorry` and `admit` with only a warning. They must never be
+    # treated as genuine proof-search candidates or successful proofs.
+    if _UNTRUSTED_PROOF_WORDS.search(tactic):
+        return ""
+    return tactic
 
 
 def generate_reprover_proposals(

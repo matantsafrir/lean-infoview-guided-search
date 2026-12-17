@@ -15,6 +15,8 @@
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
 
 \hypersetup{
   colorlinks=true,
@@ -26,6 +28,14 @@
 }
 
 \graphicspath{{figures/}{../reports/}}
+
+\setlength{\parskip}{0.15\baselineskip}
+\titlespacing*{\section}{0pt}{2.5ex}{1.5ex}
+\titlespacing*{\subsection}{0pt}{2.1ex}{1.2ex}
+\titleformat{\paragraph}[block]
+  {\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{2.1ex}{1.2ex}
+\setlist[itemize]{topsep=7.5pt,itemsep=2.5pt,parsep=0pt,partopsep=0pt}
 
 \newcommand{\lean}{\textsc{Lean}}
 \newcommand{\reprover}{\textsc{ReProver}}
@@ -46,8 +56,39 @@ MATH-GA 2650}
 \section{Introduction and Motivation}
 \label{sec:introduction}
 
-% Motivate learned Lean feedback and state the central research question.
-% List the project's main contributions.
+While a proof is being written, Lean provides immediate feedback about the
+current proof attempt. This feedback includes the local context, the remaining
+goals, and any diagnostic messages. Such dynamic feedback is used to guide
+proof search and is central to neural theorem proving.
+
+While an individual call to Lean for this feedback is relatively inexpensive,
+a large proof search may make many such calls while exploring candidate
+proofs. This motivates the broader question behind this project: can a learned
+model predict useful aspects of Lean's feedback before Lean evaluates a
+tactic? If so, can these predictions help a prover use its Lean calls more
+selectively without substantially reducing the number of theorems it proves?
+
+This project asks a more limited, related question: \emph{Can a small model
+learn useful representations of Lean feedback, and can those representations
+improve proof search?}
+
+To address the first part, we construct a code--Infoview dataset
+(Section~\ref{sec:dataset}) and fine-tune Qwen2.5-Coder-3B to predict Infoview
+feedback from partial Lean proofs. We then train linear classifiers on the
+base and fine-tuned models' internal representations to test what proof-state
+information can be recovered from them (Section~\ref{sec:state-prediction}).
+
+To address the second part, we construct a verified transition dataset and
+train a classifier to predict the outcome of a proposed tactic
+(Section~\ref{sec:outcome-prediction}). We then use its predictions to reorder
+candidates and prune branches in a controlled proof search
+(Sections~\ref{sec:guided-search} and~\ref{sec:results}).
+
+The results give a qualified positive answer to both parts. Fine-tuning made
+information about Lean proof states easier to classify, and classifier
+guidance improved search under limited Lean-call budgets. Together, these
+results provide a proof of concept for using a learned state-and-tactic
+outcome classifier to guide proof search.
 
 \section{Background}
 \label{sec:background}
@@ -473,11 +514,20 @@ improvement of 8.6\% over the base-model result.
 
 Because the search experiment described in Section~\ref{sec:guided-search}
 was evaluated on test proofs, we selected its classifier without looking at
-test performance. Layer 29 achieved the highest validation accuracy and was
-therefore selected. However, it achieved only 73.4\% balanced accuracy on the
-test set, compared with the retrospective best result of 83.0\% at layer
-11.\footnote{Limitations of the outcome-classification experiment are
-discussed in Section~\ref{subsec:limitations}.}
+test performance. Layer 29 achieved the highest validation balanced accuracy
+and was therefore selected.
+
+On the test set, layer 29 achieved 73.4\% balanced accuracy, compared with the
+retrospective maximum of 83.0\% at layer 11. However, this difference was
+dominated by the \texttt{unchanged} class, which contained only six test
+examples. Each example therefore changed four-class balanced accuracy by
+approximately 4.2 percentage points. Layer 11 correctly classified all six,
+whereas layer 29 classified three. Across the other three classes, layer 29
+achieved an average recall of 81.3\%, compared with 77.4\% for layer 11.
+Therefore, the lower four-class score does not show that validation selected
+a generally weaker classifier.\footnote{Limitations of the
+outcome-classification experiment are discussed in
+Section~\ref{subsec:limitations}.}
 
 Overall, tactic outcomes could be classified from the internal representations
 of both models. Fine-tuning improved this information only moderately, and the
@@ -509,10 +559,11 @@ to the most recent earlier state and tries its next unused candidate.}
     complete native search procedure is discussed as future work in
     Section~\ref{subsec:limitations}.}
 
-    \item \textbf{Reorder-only search} used the classifier to estimate the
-    outcome of each candidate. It tried candidates with a higher predicted
-    probability of changing the proof state or closing the proof first. No
-    candidate was removed.
+    \item \textbf{Reorder-only search} used the classifier to assign each
+    candidate a predicted outcome. Candidates predicted to close the proof
+    were tried first, followed by those predicted to change the state, leave
+    it unchanged, or cause an error. Within each predicted class, candidates
+    retained ReProver's local order. No candidate was removed.
 
     \item \textbf{Reorder-and-prune search} used the same classifier-based
     ordering. In addition, if all five candidates were predicted to cause an

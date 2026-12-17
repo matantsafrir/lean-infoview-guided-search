@@ -14,6 +14,15 @@ from infoview_data.guided_search import (
     merge_paired_search_parts,
     select_classifier_layer,
 )
+from infoview_data.reprover_pilot import _clean_reprover_tactic
+
+
+def test_reprover_tactic_cleaning_rejects_untrusted_proof_placeholders() -> None:
+    assert _clean_reprover_tactic("sorry") == ""
+    assert _clean_reprover_tactic("by\n  admit") == ""
+    assert _clean_reprover_tactic("exact (by sorry)") == ""
+    assert _clean_reprover_tactic("exact sorryAx True true") == ""
+    assert _clean_reprover_tactic("<a>exact True.intro</a>") == "exact True.intro"
 
 
 def _goal(target: str) -> dict:
