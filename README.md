@@ -12,7 +12,7 @@ The reported pipeline:
 2. fine-tunes Qwen2.5-Coder-3B to predict that feedback;
 3. trains linear probes on frozen base-model and fine-tuned representations;
 4. constructs a verified four-way tactic-transition dataset; and
-5. uses a tactic-outcome classifier to reorder and prune candidates in a
+5. uses a (state + tactic)-outcome classifier to reorder and prune candidates in a
    controlled ReProver search.
 
 The final report is available at [`writeup/final_project.pdf`](writeup/final_project.pdf).

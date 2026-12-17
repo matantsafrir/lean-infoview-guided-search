@@ -661,7 +661,7 @@ fewer Lean calls. The advantage became smaller as the budget increased, and
 pruning occasionally discarded productive branches.
 
 Taken together, these results provide a proof of concept for using a learned
-tactic-outcome classifier to guide proof search. Such a classifier could guide
+(state + tactic)-outcome classifier to guide proof search. Such a classifier could guide
 a small prover or be added to a more capable prover. It could potentially
 reduce the number of calls to Lean while preserving most of the prover's
 proving ability. Our experiments do not yet establish this result for a

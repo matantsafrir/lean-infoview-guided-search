@@ -5,7 +5,7 @@ final write-up. Paths below `results/` mirror their generated paths on the
 compute system.
 
 The tracked artifact includes readable reports, machine-readable summaries,
-and the selected layer-29 tactic-outcome classifier weights used during proof
+and the selected layer-29 (state + tactic)-outcome classifier weights used during proof
 search. It excludes large prediction files, hidden-state arrays, training
 checkpoints, and Qwen model weights. Those large files are not required to
 inspect the reported metrics or rerun the analysis code.
