@@ -14,15 +14,13 @@ dist/
 # Generated datasets and training artifacts
 data/raw/
 data/intermediate/*
-!data/intermediate/manifest_inventory/
-data/intermediate/manifest_inventory/*
-!data/intermediate/manifest_inventory/inventory.json
 data/processed/
 data/shards/
 data/archives/
 artifacts/
 checkpoints/
 release-assets/
+reports/
 *.safetensors
 *.npz
 *.npy

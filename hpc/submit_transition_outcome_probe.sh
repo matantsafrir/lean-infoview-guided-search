@@ -10,7 +10,7 @@ test -f data/intermediate/reprover_original_transition_full/results.jsonl
 test -f artifacts/qwen_sft_full/final/model.safetensors
 
 setup_job="$(
-    sbatch --parsable hpc/active_goal_probe_pilot_classifier_setup.sbatch
+    sbatch --parsable hpc/probe_setup.sbatch
 )"
 prepare_job="$(
     sbatch --parsable \

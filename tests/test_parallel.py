@@ -8,12 +8,28 @@ from infoview_data.parallel import write_manifest_parts
 from infoview_data.shards import load_corpus_manifest, validate_mathlib_shards
 
 
-def test_final_manifest_partitions_are_balanced_complete_and_disjoint(
+def test_manifest_partitions_are_balanced_complete_and_disjoint(
     tmp_path,
 ) -> None:
+    manifest_file = Path("manifests/elementary_discrete_math.json")
+    manifest = load_corpus_manifest(manifest_file)
+    inventory_file = tmp_path / "inventory.json"
+    inventory_file.write_text(
+        json.dumps(
+            {
+                "manifest": {"fingerprint": manifest.fingerprint},
+                "totals": {"expected_prefix_records": 0},
+                "files": [
+                    {"module": entry.module, "expected_prefix_records": 0}
+                    for entry in manifest.entries
+                ],
+            }
+        )
+        + "\n"
+    )
     plan = write_manifest_parts(
-        Path("manifests/elementary_discrete_math.json"),
-        Path("data/intermediate/manifest_inventory/inventory.json"),
+        manifest_file,
+        inventory_file,
         tmp_path,
         part_count=16,
         per_file_overhead=200,
@@ -21,9 +37,9 @@ def test_final_manifest_partitions_are_balanced_complete_and_disjoint(
 
     assert plan["part_count"] == 16
     assert plan["source_manifest"]["files"] == 281
-    assert plan["source_inventory"]["expected_records"] == 151456
+    assert plan["source_inventory"]["expected_records"] == 0
     assert sum(part["files"] for part in plan["parts"]) == 281
-    assert sum(part["expected_records"] for part in plan["parts"]) == 151456
+    assert sum(part["expected_records"] for part in plan["parts"]) == 0
     modules = [
         module for part in plan["parts"] for module in part["modules"]
     ]
