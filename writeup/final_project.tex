@@ -708,18 +708,20 @@ full-scale prover, but show that the approach is worth testing.
 The project repository is available at
 \href{https://github.com/matantsafrir/lean-infoview-guided-search}
 {\texttt{github.com/matantsafrir/lean-infoview-guided-search}}.
-It contains the core Lean and Python implementation, the final report,
-compact numerical results, the selected outcome-classifier weights, and the
-fixed Mathlib manifest. The three constructed datasets are distributed through
-the repository's
-\href{https://github.com/matantsafrir/lean-infoview-guided-search/releases/tag/v1.0.0}
-{\texttt{v1.0.0 release}}, together with their sizes and checksums.
+It contains the core Lean and Python code, the final report, compact numerical
+results, the selected outcome-classifier weights, and the fixed Mathlib
+manifest.
 
-The repository does not support a complete one-command rerun of every
-experiment. Cluster-specific launch scripts, intermediate activation arrays,
-generated predictions, and the approximately 13~GB fine-tuned Qwen checkpoint
-are not included. The repository instead preserves the core implementation and
-the compact artifacts needed to inspect the reported methods and results.
+The three datasets can be downloaded as compressed files from the repository's
+\href{https://github.com/matantsafrir/lean-infoview-guided-search/releases/tag/v1.0.0}
+{\texttt{v1.0.0 release}}. Their file sizes and SHA-256 checksums are listed
+in the repository's \texttt{DATASETS.md} file.
+
+The repository does not provide a complete one-command rerun of every
+experiment. It does not include the cluster-specific launch scripts,
+intermediate activation arrays, generated predictions, or the approximately
+13~GB fine-tuned Qwen checkpoint. It is intended to support inspection of the
+methods and results, rather than a complete rerun from a fresh clone.
 
 The ReProver checkpoint used in the experiments is
 \href{https://huggingface.co/kaiyuy/leandojo-lean4-tacgen-byt5-small}
