@@ -104,5 +104,6 @@ lake build
 The repository contains the final report, core implementation, released-data
 documentation, selected classifier, and compact numerical results. It omits
 cluster-specific launch scripts, intermediate outputs, hidden-state arrays, and
-the large fine-tuned model checkpoint. The report records the experimental
+the large fine-tuned model checkpoint. It therefore does not support a complete
+one-command rerun of every experiment. The report records the experimental
 procedure and settings used for the computational runs.
