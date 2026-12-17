@@ -52,16 +52,15 @@ limitations for future work.
 ## Repository contents
 
 - [`writeup/`](writeup/): LaTeX source, figures, and compiled final report.
-- [`results/`](results/): final reports, summaries, search traces, and the
-  selected outcome-classifier weights.
+- [`results/`](results/): compact numerical summaries and the selected
+  outcome-classifier weights.
 - [`DATASETS.md`](DATASETS.md): released datasets, schemas, counts, and
   checksums.
 - [`src/infoview_data/`](src/infoview_data/): dataset construction,
   evaluation, probing, transition labeling, and guided-search code.
 - [`lean/`](lean/): Lean extraction utilities and the pinned Lean/Mathlib
   environment.
-- [`hpc/`](hpc/): scripts used to launch the full experiments.
-- [`tests/`](tests/): Python tests.
+- [`tests/`](tests/): focused tests for the final pipeline.
 
 ## Datasets and artifacts
 
@@ -100,22 +99,10 @@ lake exe cache get
 lake build
 ```
 
-## Reproducing the full experiments
+## Artifact scope
 
-The complete runs require the released datasets, substantial storage, and GPU
-compute. The exact launch scripts used for the project are preserved under
-[`hpc/`](hpc/). In particular:
-
-- [`submit_qwen_sft_heldout_test.sh`](hpc/submit_qwen_sft_heldout_test.sh)
-  evaluates the fine-tuned Infoview predictor;
-- [`submit_goal_count_probe.sh`](hpc/submit_goal_count_probe.sh) runs the
-  proof-state probe;
-- [`submit_transition_outcome_probe.sh`](hpc/submit_transition_outcome_probe.sh)
-  trains the four-way outcome classifiers; and
-- [`submit_guided_search_pruning_full.sh`](hpc/submit_guided_search_pruning_full.sh)
-  runs the final three-policy search comparison.
-
-These scripts reflect the NYU Torch environment used for the project and may
-require path and scheduler changes elsewhere. The final numerical outputs are
-included under [`results/`](results/) so that the reported findings can be
-inspected without rerunning the computationally expensive stages.
+The repository contains the final report, core implementation, released-data
+documentation, selected classifier, and compact numerical results. It omits
+cluster-specific launch scripts, intermediate outputs, hidden-state arrays, and
+the large fine-tuned model checkpoint. The report records the experimental
+procedure and settings used for the computational runs.
